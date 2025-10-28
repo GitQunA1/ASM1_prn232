@@ -1,0 +1,6 @@
+@EVRental.WebAPI.QuanNH_HostAddress = http://localhost:5165
+
+GET {{EVRental.WebAPI.QuanNH_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

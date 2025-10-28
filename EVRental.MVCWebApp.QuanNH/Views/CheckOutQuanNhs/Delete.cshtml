@@ -1,0 +1,132 @@
+﻿@model EVRental.Repositories.QuanNH.Models.CheckOutQuanNh
+
+@{
+    ViewData["Title"] = "Xóa phiếu trả xe";
+}
+
+<div class="container-fluid mt-4">
+    <div class="card border-danger">
+        <div class="card-header bg-danger text-white">
+            <h3 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Xác nhận xóa phiếu trả xe</h3>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-warning">
+                <i class="fas fa-exclamation-circle me-2"></i>
+                <strong>Cảnh báo!</strong> Bạn có chắc chắn muốn xóa phiếu trả xe này không? Hành động này không thể hoàn tác!
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Thông tin cơ bản</h5>
+                        </div>
+                        <div class="card-body">
+                            <dl class="row mb-0">
+                                <dt class="col-sm-6">@Html.DisplayNameFor(model => model.CheckOutTime)</dt>
+                                <dd class="col-sm-6">@Html.DisplayFor(model => model.CheckOutTime)</dd>
+                                
+                                <dt class="col-sm-6">@Html.DisplayNameFor(model => model.ReturnDate)</dt>
+                                <dd class="col-sm-6">@Html.DisplayFor(model => model.ReturnDate)</dd>
+                                
+                                <dt class="col-sm-6">@Html.DisplayNameFor(model => model.PaymentMethod)</dt>
+                                <dd class="col-sm-6">@Html.DisplayFor(model => model.PaymentMethod)</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0"><i class="fas fa-money-bill me-2"></i>Chi phí</h5>
+                        </div>
+                        <div class="card-body">
+                            <dl class="row mb-0">
+                                <dt class="col-sm-6">@Html.DisplayNameFor(model => model.TotalCost)</dt>
+                                <dd class="col-sm-6"><span class="badge bg-primary">@($"{Model.TotalCost:N0}") VNĐ</span></dd>
+                                
+                                <dt class="col-sm-6">@Html.DisplayNameFor(model => model.ExtraCost)</dt>
+                                <dd class="col-sm-6"><span class="badge bg-warning">@($"{Model.ExtraCost:N0}") VNĐ</span></dd>
+                                
+                                <dt class="col-sm-6">@Html.DisplayNameFor(model => model.LateFee)</dt>
+                                <dd class="col-sm-6"><span class="badge bg-danger">@($"{Model.LateFee:N0}") VNĐ</span></dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0"><i class="fas fa-clipboard me-2"></i>Trạng thái & Ghi chú</h5>
+                        </div>
+                        <div class="card-body">
+                            <dl class="row mb-0">
+                                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IsPaid)</dt>
+                                <dd class="col-sm-3">
+                                    @if(Model.IsPaid == true) {
+                                        <span class="badge bg-success">Đã thanh toán</span>
+                                    } else {
+                                        <span class="badge bg-danger">Chưa thanh toán</span>
+                                    }
+                                </dd>
+                                
+                                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IsDamageReported)</dt>
+                                <dd class="col-sm-3">
+                                    @if(Model.IsDamageReported == true) {
+                                        <span class="badge bg-danger">Có hư hỏng</span>
+                                    } else {
+                                        <span class="badge bg-success">Không hư hỏng</span>
+                                    }
+                                </dd>
+                                
+                                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Notes)</dt>
+                                <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.Notes) ? "Không có ghi chú" : Model.Notes)</dd>
+                                
+                                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CustomerFeedback)</dt>
+                                <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.CustomerFeedback) ? "Không có phản hồi" : Model.CustomerFeedback)</dd>
+                                
+                                <dt class="col-sm-3">Chữ ký nhân viên</dt>
+                                <dd class="col-sm-3">@Html.DisplayFor(model => model.StaffSignature)</dd>
+                                
+                                <dt class="col-sm-3">Chữ ký khách hàng</dt>
+                                <dd class="col-sm-3">@Html.DisplayFor(model => model.CustomerSignature)</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form asp-action="Delete" method="post" class="text-center mt-4">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="CheckOutQuanNhid" />
+                <button type="submit" class="btn btn-danger btn-lg px-5 me-2">
+                    <i class="fas fa-trash me-2"></i>Xác nhận xóa
+                </button>
+                <a asp-action="Index" class="btn btn-secondary btn-lg px-5">
+                    <i class="fas fa-times me-2"></i>Hủy bỏ
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .card {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        dt {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        dd {
+            margin-bottom: 0.5rem;
+        }
+        .btn-lg {
+            padding: 0.8rem 1.5rem;
+            font-size: 1.1rem;
+        }
+    </style>
+}

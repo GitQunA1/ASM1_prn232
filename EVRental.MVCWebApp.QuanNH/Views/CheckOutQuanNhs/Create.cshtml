@@ -1,0 +1,193 @@
+﻿@model EVRental.Repositories.QuanNH.Models.CheckOutQuanNh
+
+@{
+    ViewData["Title"] = "Tạo phiếu trả xe";
+}
+
+<div class="container-fluid mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <div class="d-flex justify-content-between align-items-center">
+                <h3 class="mb-0"><i class="fas fa-motorcycle me-2"></i>Tạo phiếu trả xe</h3>
+                <a asp-action="Index" class="btn btn-light">
+                    <i class="fas fa-arrow-left me-2"></i>Quay lại danh sách
+                </a>
+            </div>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post" class="row g-4">
+                @Html.AntiForgeryToken()
+                
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                
+                <div class="col-md-6">
+                    <div class="form-floating mb-3">
+                        <input asp-for="CheckOutTime" class="form-control" type="datetime-local" 
+                               value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                        <label asp-for="CheckOutTime" class="control-label">
+                            <i class="fas fa-clock me-1"></i>Thời gian nhận xe
+                        </label>
+                        <span asp-validation-for="CheckOutTime" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating mb-3">
+                        <input asp-for="ReturnDate" class="form-control" type="date" 
+                               value="@DateTime.Now.AddDays(1).ToString("yyyy-MM-dd")" />
+                        <label asp-for="ReturnDate" class="control-label">
+                            <i class="fas fa-calendar me-1"></i>Ngày trả xe
+                        </label>
+                        <span asp-validation-for="ReturnDate" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating mb-3">
+                        <input asp-for="ExtraCost" class="form-control" type="number" step="0.01" min="0" value="0" />
+                        <label asp-for="ExtraCost" class="control-label">
+                            <i class="fas fa-plus-circle me-1"></i>Phụ phí (VNĐ)
+                        </label>
+                        <span asp-validation-for="ExtraCost" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating mb-3">
+                        <input asp-for="TotalCost" class="form-control" type="number" step="0.01" min="0" value="0" />
+                        <label asp-for="TotalCost" class="control-label">
+                            <i class="fas fa-money-bill me-1"></i>Tổng phí (VNĐ)
+                        </label>
+                        <span asp-validation-for="TotalCost" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating mb-3">
+                        <input asp-for="LateFee" class="form-control" type="number" step="0.01" min="0" value="0" />
+                        <label asp-for="LateFee" class="control-label">
+                            <i class="fas fa-exclamation-triangle me-1"></i>Phí trễ (VNĐ)
+                        </label>
+                        <span asp-validation-for="LateFee" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-check form-switch mb-3 p-3 border rounded bg-light">
+                        <input asp-for="IsPaid" class="form-check-input" type="checkbox" role="switch" 
+                               style="width: 3em; height: 1.5em;" />
+                        <label asp-for="IsPaid" class="form-check-label ms-2 fw-bold">
+                            <i class="fas fa-credit-card me-1"></i>Đã thanh toán
+                        </label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-check form-switch mb-3 p-3 border rounded bg-light">
+                        <input asp-for="IsDamageReported" class="form-check-input" type="checkbox" role="switch" 
+                               style="width: 3em; height: 1.5em;" />
+                        <label asp-for="IsDamageReported" class="form-check-label ms-2 fw-bold">
+                            <i class="fas fa-tools me-1"></i>Có hư hỏng
+                        </label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating mb-3">
+                        <input asp-for="PaymentMethod" class="form-control" placeholder="Nhập phương thức thanh toán" />
+                        <label asp-for="PaymentMethod" class="control-label">
+                            <i class="fas fa-wallet me-1"></i>Phương thức thanh toán
+                        </label>
+                        <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+                        <small class="text-muted">VD: Tiền mặt, Chuyển khoản, Thẻ...</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating mb-3">
+                        <select asp-for="ReturnConditionId" class="form-select" 
+                                asp-items="@(new SelectList((List<EVRental.Repositories.QuanNH.Models.ReturnCondition>)ViewBag.ReturnConditionId, "ReturnConditionId", "Name"))">
+                            <option value="">-- Chọn tình trạng trả xe --</option>
+                        </select>
+                        <label asp-for="ReturnConditionId" class="control-label">
+                            <i class="fas fa-clipboard-check me-1"></i>Tình trạng trả xe
+                        </label>
+                        <span asp-validation-for="ReturnConditionId" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating mb-3">
+                        <input asp-for="StaffSignature" class="form-control" placeholder="Nhập tên nhân viên" />
+                        <label asp-for="StaffSignature" class="control-label">
+                            <i class="fas fa-user-tie me-1"></i>Chữ ký nhân viên
+                        </label>
+                        <span asp-validation-for="StaffSignature" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating mb-3">
+                        <input asp-for="CustomerSignature" class="form-control" placeholder="Nhập tên khách hàng" />
+                        <label asp-for="CustomerSignature" class="control-label">
+                            <i class="fas fa-user me-1"></i>Chữ ký khách hàng
+                        </label>
+                        <span asp-validation-for="CustomerSignature" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-floating mb-3">
+                        <textarea asp-for="Notes" class="form-control" style="height: 100px" 
+                                  placeholder="Nhập ghi chú về tình trạng xe, vấn đề phát sinh..."></textarea>
+                        <label asp-for="Notes" class="control-label">
+                            <i class="fas fa-sticky-note me-1"></i>Ghi chú
+                        </label>
+                        <span asp-validation-for="Notes" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-floating mb-3">
+                        <textarea asp-for="CustomerFeedback" class="form-control" style="height: 100px" 
+                                  placeholder="Nhập phản hồi của khách hàng về dịch vụ..."></textarea>
+                        <label asp-for="CustomerFeedback" class="control-label">
+                            <i class="fas fa-comment me-1"></i>Phản hồi của khách hàng
+                        </label>
+                        <span asp-validation-for="CustomerFeedback" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-12 text-center mt-3">
+                    <button type="submit" class="btn btn-primary btn-lg px-5 me-2">
+                        <i class="fas fa-save me-2"></i>Tạo phiếu trả xe
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary btn-lg px-5">
+                        <i class="fas fa-times me-2"></i>Hủy bỏ
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .form-floating > .form-control {
+            height: calc(3.5rem + 2px);
+            line-height: 1.25;
+        }
+        .form-floating > label {
+            padding: 1rem 0.75rem;
+        }
+        textarea.form-control {
+            min-height: 100px;
+        }
+        .btn-lg {
+            padding: 0.8rem 1.5rem;
+            font-size: 1.1rem;
+        }
+        .text-danger {
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+    </style>
+}
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        $(document).ready(function() {
+            var today = new Date().toISOString().split('T')[0];
+            $("#ReturnDate").attr('min', today);
+        });
+    </script>
+}

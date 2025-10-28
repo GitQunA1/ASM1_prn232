@@ -1,0 +1,280 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Truy cập bị từ chối - EVRental System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        :root {
+            --neon-blue: #5A77FF;
+            --neon-purple: #9B5BFF;
+            --neon-cyan: #46E6FF;
+            --neon-red: #FF6B6B;
+            --text-dark: #0b1026;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0b1026 0%, #1a1f3a 50%, #0f1729 100%);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .forbidden-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2rem 1rem;
+        }
+
+        .bg-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .glow-1 {
+            top: 10%;
+            left: 15%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--neon-red), transparent);
+        }
+
+        .glow-2 {
+            bottom: 15%;
+            right: 20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--neon-purple), transparent);
+            animation-delay: -5s;
+        }
+
+        @@keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        .forbidden-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .forbidden-card {
+            background: rgba(16, 24, 56, 0.85);
+            border-radius: 2rem;
+            padding: 4rem 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+        }
+
+        .forbidden-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 8rem;
+            height: 8rem;
+            border-radius: 2rem;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.3), rgba(255, 59, 59, 0.3));
+            margin-bottom: 2rem;
+            border: 2px solid rgba(255, 107, 107, 0.5);
+            animation: shake 2s infinite;
+        }
+
+        .forbidden-icon i {
+            font-size: 4rem;
+            color: #ff8888;
+        }
+
+        @@keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        .error-code {
+            font-size: 6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6b6b, #ff8888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .forbidden-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .forbidden-message {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .btn-group-forbidden {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-neon {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 15px 35px rgba(90, 119, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-neon:hover {
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 45px rgba(90, 119, 255, 0.6);
+        }
+
+        .btn-outline {
+            padding: 1rem 2rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            background: linear-gradient(to top, rgba(11, 16, 38, 0.8), transparent);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @@media (max-width: 576px) {
+            .forbidden-card {
+                padding: 3rem 2rem;
+            }
+
+            .error-code {
+                font-size: 4rem;
+            }
+
+            .forbidden-title {
+                font-size: 1.5rem;
+            }
+
+            .forbidden-icon {
+                width: 6rem;
+                height: 6rem;
+            }
+
+            .forbidden-icon i {
+                font-size: 3rem;
+            }
+
+            .btn-group-forbidden {
+                flex-direction: column;
+            }
+
+            .btn-neon,
+            .btn-outline {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <div class="forbidden-page">
+        <div class="forbidden-container">
+            <div class="forbidden-card">
+                <div class="forbidden-icon">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+
+                <div class="error-code">403</div>
+                
+                <h1 class="forbidden-title">Truy cập bị từ chối</h1>
+                
+                <p class="forbidden-message">
+                    Xin lỗi, bạn không có quyền truy cập vào chức năng này.<br />
+                    Vui lòng đăng nhập với tài khoản có quyền phù hợp.
+                </p>
+
+                <div class="btn-group-forbidden">
+                    <a asp-action="Login" asp-controller="Account" class="btn-neon">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Đăng nhập lại
+                    </a>
+                    <a asp-action="Index" asp-controller="Home" class="btn-outline">
+                        <i class="fas fa-home"></i>
+                        Về trang chủ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        &copy; 2025 - QuanNH@fe.edu.vn - 0379.304.316
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>
